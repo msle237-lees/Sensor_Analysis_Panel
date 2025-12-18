@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools >= 77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sensor-analysis-panel"
+version = "0.1.0"
+description = "Terminal-based sensor analysis panel using Textual"
+readme = "README.md"
+requires-python = ">=3.11"
+
+dependencies = [
+    "textual>=0.58",
+    "textual-plotext>=1.0.1",
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff",
+    "pytest",
+]
+
+[project.scripts]
+sensor-analysis-panel = "sensor_analysis_panel.app:main"
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "I"]
